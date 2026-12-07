@@ -21,6 +21,9 @@ import java.util.List;
  */
 public class CosmeticShop {
 
+    /** Prix des cases « A venir » : à partir de ce prix, le chapeau n'est pas encore en vente. */
+    public static final int PRIX_A_VENIR = 1_000_000;
+
     public static class Cosmetic {
         public final int id;
         public final String name;
@@ -32,6 +35,11 @@ public class CosmeticShop {
             this.name = name;
             this.price = price;
             this.itemModel = itemModel;
+        }
+
+        /** Case de remplissage « A venir » : affichée mais jamais achetable. */
+        public boolean estAVenir() {
+            return price >= PRIX_A_VENIR;
         }
 
         public ItemStack createItem() {
