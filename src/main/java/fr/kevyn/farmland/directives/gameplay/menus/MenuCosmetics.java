@@ -23,7 +23,8 @@ public class MenuCosmetics {
 
             boolean owned = playerserver.getCosmeticsOwned().contains(cosmetic.id);
             meta.setLore(java.util.List.of(
-                    owned ? "§a✔ Possédé — clique pour équiper" : "§7Prix : §e" + cosmetic.price + " $FB"
+                    cosmetic.estAVenir() ? "§8Bientôt disponible"
+                            : owned ? "§a✔ Possédé — clique pour équiper" : "§7Prix : §e" + cosmetic.price + " $FB"
             ));
             item.setItemMeta(meta);
 

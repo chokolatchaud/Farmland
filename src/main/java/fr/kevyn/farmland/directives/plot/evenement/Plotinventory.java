@@ -72,6 +72,11 @@ public final class Plotinventory implements Listener {
 
             CosmeticShop.Cosmetic cosmetic =
                     CosmeticShop.COSMETICS.get(slot);
+            if (cosmetic.estAVenir()) {
+                // case de remplissage : jamais achetable (avant : 1 000 000 $FB pour un chapeau inexistant)
+                player.sendMessage(MessageColor.GRAY.apply("Ce chapeau arrive bientôt !"));
+                return;
+            }
 
             PlayerServer playerServer = PlayerserverHashMap.getInstance()
                     .getplayerHaspMaps(player.getUniqueId());

@@ -115,7 +115,7 @@ public final class BoutiqueMenu extends GameMenu {
 
         int min = Integer.MAX_VALUE, max = 0, nombre = 0;
         for (CosmeticShop.Cosmetic c : CosmeticShop.COSMETICS) {
-            if (c.price >= 1_000_000) continue; // emplacement « A venir »
+            if (c.estAVenir()) continue; // emplacement « A venir »
             nombre++;
             min = Math.min(min, c.price);
             max = Math.max(max, c.price);
