@@ -161,6 +161,25 @@ public class ConfigStartEndZone {
     /** Annonce du vrai départ (avant : rien après « Départ dans 1 seconde »). */
     static final String MESSAGE_DEPART = "§a§lPARTEZ ! §fPasse les 3 points de contrôle puis la ligne d'arrivée.";
 
+    /** Durée maximale d'une course (les meilleurs temps sont entre 45 et 90 s). Au-delà, la course s'arrête. */
+    static final int DUREE_MAX_SECONDES = 5 * 60;
+
+    /** Fin forcée : sans elle, un joueur immobile dans son bateau bloquait la course pour tout le monde. */
+    static final String MESSAGE_TEMPS_ECOULE = "§cTemps écoulé ! La course est terminée (5 min maximum).";
+
+    /** Vrai quand la course dure depuis DUREE_MAX_SECONDES (secondes comptées depuis le départ réel). */
+    static boolean estTempsEcoule(int secondesDeCourse) {
+        return secondesDeCourse >= DUREE_MAX_SECONDES;
+    }
+
+    /** Alerte « il reste 1 minute » puis « 10 secondes », ou null. */
+    static String messageTempsRestant(int secondesDeCourse) {
+        int reste = DUREE_MAX_SECONDES - secondesDeCourse;
+        if (reste == 60) return "§eIl reste 1 minute pour finir la course !";
+        if (reste == 10) return "§cIl reste 10 secondes pour finir la course !";
+        return null;
+    }
+
     /** Message envoyé à un joueur qui rejoint pendant le décompte (avant : rien jusqu'à la prochaine annonce). */
     public static String messageArrivee(int secondesRestantes) {
         return "§aTu as rejoint la course ! §eDépart dans " + secondesRestantes
@@ -216,6 +235,24 @@ public class ConfigStartEndZone {
                     ouvrirBarriere(game); // retire la barriere en verre pour laisser passer les bateaux
                     game.setStatus(StatutBoatGame.race);
                     game.racestarttime = game.getTimegame(); // depart reel, exclut les secondes du decompte
+                }
+            } else if (game.getStatus() == StatutBoatGame.race) {
+                int secondesDeCourse = game.getTimegame() - game.racestarttime;
+                String alerte = messageTempsRestant(secondesDeCourse);
+                if (alerte != null) {
+                    for (Player player : playeringame.values()) {
+                        player.sendMessage(alerte);
+                    }
+                }
+                if (estTempsEcoule(secondesDeCourse)) {
+                    // copie : quitterPartie retire le joueur de la partie pendant la boucle
+                    for (Player player : new ArrayList<>(playeringame.values())) {
+                        player.sendMessage(MESSAGE_TEMPS_ECOULE);
+                        JournalEvenements.enregistrer("course_temps_ecoule", player.getName(), secondesDeCourse + "s, "
+                                + game.getProgression().getOrDefault(player, 0) + "/3 points");
+                        boatgame.quitterPartie(player, game, plugin); // retire le bateau, renvoie au hub
+                    }
+                    // la partie, vide, est supprimée au tick suivant (début de cette boucle)
                 }
             }
         }, 20L, 20L);
