@@ -3,6 +3,7 @@ package fr.kevyn.farmland.directives.bateau.course;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -37,6 +38,20 @@ class ConfigStartEndZoneTest {
     @Test
     void messageDeDepartApresLeDecompte() {
         assertTrue(ConfigStartEndZone.MESSAGE_DEPART.contains("PARTEZ"));
+    }
+
+    @Test
+    void avertissementArriveeUneSeuleFoisParEntree() {
+        java.util.Set<java.util.UUID> avertis = new java.util.HashSet<>();
+        java.util.UUID a = java.util.UUID.fromString("00000000-0000-0000-0000-00000000000a");
+        java.util.UUID b = java.util.UUID.fromString("00000000-0000-0000-0000-00000000000b");
+        assertTrue(ConfigStartEndZone.avertirUneFois(avertis, a, true), "entrée dans la zone : prévenu");
+        for (int i = 0; i < 25; i++) {
+            assertFalse(ConfigStartEndZone.avertirUneFois(avertis, a, true), "reste dans la zone : plus de message");
+        }
+        assertTrue(ConfigStartEndZone.avertirUneFois(avertis, b, true), "chaque joueur a son avertissement");
+        assertFalse(ConfigStartEndZone.avertirUneFois(avertis, a, false), "sortie de la zone : rien");
+        assertTrue(ConfigStartEndZone.avertirUneFois(avertis, a, true), "nouvelle entrée : prévenu à nouveau");
     }
 
     @Test

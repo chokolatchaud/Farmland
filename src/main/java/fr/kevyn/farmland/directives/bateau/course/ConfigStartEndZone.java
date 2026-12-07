@@ -40,6 +40,22 @@ public class ConfigStartEndZone {
 
     HashMap<Player, Integer> progression = new HashMap<Player, Integer>();
 
+    /** Joueurs déjà prévenus qu'il leur manque des points de contrôle, tant qu'ils restent dans la zone d'arrivée. */
+    final java.util.Set<java.util.UUID> avertisArrivee = new java.util.HashSet<>();
+
+    /**
+     * Vrai s'il faut prévenir le joueur : une seule fois par entrée dans la zone d'arrivée
+     * (avant : le message partait tous les 4 ticks, 5 fois par seconde). Sortir de la zone
+     * réarme l'avertissement.
+     */
+    static boolean avertirUneFois(java.util.Set<java.util.UUID> avertis, java.util.UUID joueur, boolean dansArriveeSansPoints) {
+        if (!dansArriveeSansPoints) {
+            avertis.remove(joueur);
+            return false;
+        }
+        return avertis.add(joueur);
+    }
+
     int timetolaunch = 30;
     int timegame = 0;
     int racestarttime = 0;
@@ -230,6 +246,9 @@ public class ConfigStartEndZone {
                 Player player = entry.getValue();
 
                 GameRegion region = GameRegionHashMap.getInstance().Playerwhatistregion(player);
+                boolean arriveeSansPoints = region != null && region.gettype() == TypeRegion.Boatrace
+                        && game.getProgression().getOrDefault(player, 0) < 3;
+                boolean avertir = avertirUneFois(game.avertisArrivee, player.getUniqueId(), arriveeSansPoints);
                 if (region == null) continue;
 
                 // --- passage d'un waypoint, dans l'ordre uniquement ---
@@ -266,8 +285,8 @@ public class ConfigStartEndZone {
 
                         vainqueurs.add(player);
                     } else {
-                        // evite le spam : uniquement si le joueur n'est pas dans cette zone depuis le dernier check
-                        player.sendMessage("§cTu dois passer tous les points de contrôle avant l'arrivée ! (" + deja + "/3)");
+                        // une seule fois par entrée dans la zone (avant : 5 messages par seconde)
+                        if (avertir) player.sendMessage("§cTu dois passer tous les points de contrôle avant l'arrivée ! (" + deja + "/3)");
                     }
                 }
             }
