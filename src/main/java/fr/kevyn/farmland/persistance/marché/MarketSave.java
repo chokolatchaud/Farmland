@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.persistance.marché;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import java.io.File;
 import java.util.logging.Level;
 import fr.kevyn.farmland.directives.infrastructure.DebugLog;
@@ -74,7 +76,7 @@ public final class MarketSave {
 
     // ===== SAUVEGARDER L'HISTORIQUE DANS LE FICHIER =====
     private static void saveMarketHistory(JavaPlugin plugin, MarketHistory marketHistory) {
-        File file = new File(plugin.getDataFolder(), MARKET_HISTORY_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.MARCHE, MARKET_HISTORY_FILE);
         file.getParentFile().mkdirs();
 
         try (FileWriter writer = new FileWriter(file)) {
@@ -88,7 +90,7 @@ public final class MarketSave {
 
     // ===== CHARGER L'HISTORIQUE DEPUIS LE FICHIER =====
     public static MarketHistory loadMarketHistory(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), MARKET_HISTORY_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.MARCHE, MARKET_HISTORY_FILE);
 
         if (!file.exists()) {
             return null;
@@ -157,7 +159,7 @@ public final class MarketSave {
 
     // ===== RÉINITIALISER L'HISTORIQUE =====
     public static void resetHistory(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), MARKET_HISTORY_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.MARCHE, MARKET_HISTORY_FILE);
         if (file.exists()) {
             file.delete();
             plugin.getLogger().info("Historique du market réinitialisé !");

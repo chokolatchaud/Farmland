@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.infrastructure;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import com.vexsoftware.votifier.model.VotifierEvent;
 import fr.kevyn.farmland.directives.infrastructure.journal.JournalEvenements;
 import fr.kevyn.farmland.FarmlandMain;
@@ -24,7 +26,7 @@ public class VoteListener implements Listener {
 
     public VoteListener(FarmlandMain plugin) {
         this.plugin = plugin;
-        this.pendingFile = new File(plugin.getDataFolder(), "pendingvotes.yml");
+        this.pendingFile = DossiersDonnees.fichier(plugin, DossiersDonnees.GAMEPLAY, "pendingvotes.yml");
         this.pending = YamlConfiguration.loadConfiguration(pendingFile);
     }
 

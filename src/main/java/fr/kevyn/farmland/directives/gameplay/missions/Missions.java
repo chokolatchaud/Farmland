@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.gameplay.missions;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
@@ -138,7 +140,7 @@ public final class Missions {
 
     private static void charger() {
         progressions.clear();
-        File fichier = new File(plugin.getDataFolder(), FICHIER);
+        File fichier = DossiersDonnees.fichier(plugin, DossiersDonnees.GAMEPLAY, FICHIER);
         if (!fichier.exists()) return;
         try {
             Map<String, ProgressionJour> lu = GSON.fromJson(Files.readString(fichier.toPath(), StandardCharsets.UTF_8), TYPE_FICHIER);
@@ -189,7 +191,7 @@ public final class Missions {
     /** Écrit via un fichier temporaire renommé : un arrêt brutal ne laisse jamais un fichier à moitié écrit. */
     private static void ecrire(String json) {
         try {
-            EcritureAtomique.ecrire(new File(plugin.getDataFolder(), FICHIER).toPath(), json);
+            EcritureAtomique.ecrire(DossiersDonnees.fichier(plugin, DossiersDonnees.GAMEPLAY, FICHIER).toPath(), json);
         } catch (IOException e) {
             plugin.getLogger().log(Level.WARNING, "[Missions] Écriture de " + FICHIER + " impossible", e);
         }

@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.cosmetic.titres;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
@@ -127,7 +129,7 @@ public final class Titres {
 
     private static void charger() {
         joueurs.clear();
-        File fichier = new File(plugin.getDataFolder(), FICHIER);
+        File fichier = DossiersDonnees.fichier(plugin, DossiersDonnees.GAMEPLAY, FICHIER);
         if (!fichier.exists()) return;
         try {
             Map<String, TitresCalc.Donnees> lu = GSON.fromJson(Files.readString(fichier.toPath(), StandardCharsets.UTF_8), TYPE_FICHIER);
@@ -143,7 +145,7 @@ public final class Titres {
         } catch (IOException | JsonParseException e) {
             // Fichier illisible : mis de côté (jamais écrasé), les achats restent récupérables à la main.
             joueurs.clear();
-            File copie = new File(plugin.getDataFolder(), FICHIER + ".illisible-" + System.currentTimeMillis());
+            File copie = new File(fichier.getParentFile(), FICHIER + ".illisible-" + System.currentTimeMillis());
             boolean garde = fichier.renameTo(copie);
             plugin.getLogger().log(Level.SEVERE, "[Titres] Lecture de " + FICHIER + " impossible"
                     + (garde ? ", fichier gardé sous " + copie.getName() : ""), e);
@@ -172,7 +174,7 @@ public final class Titres {
 
     private static void ecrire(String json) {
         try {
-            EcritureAtomique.ecrire(new File(plugin.getDataFolder(), FICHIER).toPath(), json);
+            EcritureAtomique.ecrire(DossiersDonnees.fichier(plugin, DossiersDonnees.GAMEPLAY, FICHIER).toPath(), json);
         } catch (IOException e) {
             plugin.getLogger().log(Level.WARNING, "[Titres] Écriture de " + FICHIER + " impossible", e);
         }

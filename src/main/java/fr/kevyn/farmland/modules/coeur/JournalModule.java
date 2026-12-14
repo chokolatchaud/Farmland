@@ -8,7 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 /**
- * Module du journal des événements (plugins/Farmland/evenements.log).
+ * Module du journal des événements (plugins/Farmland/journal/evenements.log).
  * Réglages dans config.yml, section "journal".
  */
 public class JournalModule implements Listener {

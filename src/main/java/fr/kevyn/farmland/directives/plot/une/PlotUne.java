@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.plot.une;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
@@ -153,7 +155,7 @@ public final class PlotUne {
 
     private static void charger() {
         donnees = new UneCalc.Donnees();
-        File fichier = new File(plugin.getDataFolder(), FICHIER);
+        File fichier = DossiersDonnees.fichier(plugin, DossiersDonnees.PLOTS, FICHIER);
         if (!fichier.exists()) return;
         try {
             UneCalc.Donnees lu = GSON.fromJson(Files.readString(fichier.toPath(), StandardCharsets.UTF_8), UneCalc.Donnees.class);
@@ -161,7 +163,7 @@ public final class PlotUne {
             if (donnees.mises == null) donnees.mises = new HashMap<>();
         } catch (IOException | JsonParseException e) {
             donnees = new UneCalc.Donnees();
-            File copie = new File(plugin.getDataFolder(), FICHIER + ".illisible-" + System.currentTimeMillis());
+            File copie = new File(fichier.getParentFile(), FICHIER + ".illisible-" + System.currentTimeMillis());
             boolean garde = fichier.renameTo(copie);
             plugin.getLogger().log(Level.SEVERE, "[Plot à la une] Lecture de " + FICHIER + " impossible"
                     + (garde ? ", fichier gardé sous " + copie.getName() : ""), e);
@@ -180,7 +182,7 @@ public final class PlotUne {
 
     private static void ecrire(String json) {
         try {
-            EcritureAtomique.ecrire(new File(plugin.getDataFolder(), FICHIER).toPath(), json);
+            EcritureAtomique.ecrire(DossiersDonnees.fichier(plugin, DossiersDonnees.PLOTS, FICHIER).toPath(), json);
         } catch (IOException e) {
             plugin.getLogger().log(Level.WARNING, "[Plot à la une] Écriture de " + FICHIER + " impossible", e);
         }

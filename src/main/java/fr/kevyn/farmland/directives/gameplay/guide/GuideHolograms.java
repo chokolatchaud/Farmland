@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.gameplay.guide;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -54,7 +56,7 @@ public final class GuideHolograms {
     }
 
     public static void load(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), FICHIER);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.HOLOGRAMMES, FICHIER);
         if (!file.exists()) return;
         try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
             Map<String, HoloLoc> data = GSON.fromJson(reader, new TypeToken<Map<String, HoloLoc>>() {}.getType());
@@ -65,7 +67,7 @@ public final class GuideHolograms {
     }
 
     private static void save(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), FICHIER);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.HOLOGRAMMES, FICHIER);
         try (Writer writer = Files.newBufferedWriter(file.toPath(), StandardCharsets.UTF_8)) {
             GSON.toJson(emplacements, writer);
         } catch (IOException e) {

@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.bateau.course;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import java.io.File;
 import fr.kevyn.farmland.directives.infrastructure.DebugLog;
 import java.io.FileReader;
@@ -42,7 +44,7 @@ public class BoatRaceHologram {
     private static UUID entiteId = null;
 
     public static void load(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), HOLO_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.HOLOGRAMMES, HOLO_FILE);
         if (!file.exists()) return;
         try (FileReader reader = new FileReader(file)) {
             emplacement = gson.fromJson(reader, HoloLoc.class);
@@ -55,7 +57,7 @@ public class BoatRaceHologram {
     }
 
     private static void save(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), HOLO_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.HOLOGRAMMES, HOLO_FILE);
         try (FileWriter writer = new FileWriter(file)) {
             gson.toJson(emplacement, writer);
         } catch (Exception e) {// IOException + JsonSyntaxException si le fichier est corrompu
@@ -82,7 +84,7 @@ public class BoatRaceHologram {
         despawn(world);
         emplacement = null;
 
-        File file = new File(plugin.getDataFolder(), HOLO_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.HOLOGRAMMES, HOLO_FILE);
         if (file.exists()) file.delete();
         return true;
     }

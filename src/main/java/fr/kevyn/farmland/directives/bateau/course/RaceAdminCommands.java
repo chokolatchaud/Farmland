@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.bateau.course;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -71,7 +73,7 @@ public class RaceAdminCommands implements CommandExecutor {
     }
 
     private boolean resetCommand(CommandSender sender) {
-        java.io.File file = new java.io.File(plugin.getDataFolder(), "boat_times.json");
+        java.io.File file = DossiersDonnees.fichier(plugin, DossiersDonnees.BATEAU, "boat_times.json");
         if (file.exists()) file.delete();
         BoatRaceHologram.update(plugin);
         sender.sendMessage("§aTous les temps ont été effacés !");

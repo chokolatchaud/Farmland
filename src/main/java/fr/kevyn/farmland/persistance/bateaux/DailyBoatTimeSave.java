@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.persistance.bateaux;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -20,7 +22,7 @@ public class DailyBoatTimeSave {
     private static final String FILE_NAME = "boat_daily_times.json";
 
     private static File getFile(JavaPlugin plugin) {
-        return new File(plugin.getDataFolder(), FILE_NAME);
+        return DossiersDonnees.fichier(plugin, DossiersDonnees.BATEAU, FILE_NAME);
     }
 
     public static List<BoatTimeSave.BoatTimeEntry> loadDailyTimes(JavaPlugin plugin) {
