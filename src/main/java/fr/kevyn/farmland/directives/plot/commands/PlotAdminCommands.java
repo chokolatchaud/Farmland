@@ -7,6 +7,7 @@ import fr.kevyn.farmland.doonees.plots.PlotData;
 import fr.kevyn.farmland.persistance.joueurs.PlayerSave;
 import fr.kevyn.farmland.directives.plot.gestion.Plot;
 import fr.kevyn.farmland.directives.plot.gestion.PlotBordure;
+import fr.kevyn.farmland.directives.plot.gestion.PlotInit;
 import fr.kevyn.farmland.directives.plot.interfaces.MenuPlotVisit;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -264,7 +265,12 @@ public final class PlotAdminCommands implements CommandExecutor {
         String plotName = ps.getPlotdata().getPlotProprety();
         World existing = Plot.getWorldforname(plotName);
         if (existing != null) {
-            sender.sendMessage("§7Le monde du plot est déjà chargé.");
+            // Monde déjà chargé (ex. chargé par Multiverse au démarrage) : on réapplique quand même
+            // ses réglages. Avant, la commande s'arrêtait là et la bordure restait absente.
+            PlotInit.init(existing);
+            sender.sendMessage("§aMonde déjà chargé : bordure (" + ps.getPlotdata().getWorldborder()
+                    + ") et météo du plot de " + ps.getName() + " réappliquées.");
+            JournalEvenements.enregistrer("admin_plot", ps.getName(), "réglages réappliqués par " + sender.getName());
             return true;
         }
 
