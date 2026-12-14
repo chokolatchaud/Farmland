@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.bateau.recompense;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import java.io.File;
 import fr.kevyn.farmland.directives.infrastructure.journal.JournalEvenements;
 import fr.kevyn.farmland.directives.infrastructure.DebugLog;
@@ -28,7 +30,7 @@ public class DailyBoatReward {
     private static final int[] REWARDS = { 500, 250, 100 };
 
     public static void checkAndRewardIfNewDay(JavaPlugin plugin) {
-        File dateFile = new File(plugin.getDataFolder(), DATE_FILE);
+        File dateFile = DossiersDonnees.fichier(plugin, DossiersDonnees.BATEAU, DATE_FILE);
         String today = LocalDate.now().toString();
 
         String lastReset = readLastReset(dateFile);

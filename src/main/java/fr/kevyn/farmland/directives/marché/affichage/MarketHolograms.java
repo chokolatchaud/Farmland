@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.marché.affichage;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
+
 import com.google.gson.Gson;
 import fr.kevyn.farmland.directives.infrastructure.DebugLog;
 import com.google.gson.GsonBuilder;
@@ -56,7 +58,7 @@ public final class MarketHolograms {
 
     // ===== CHARGEMENT / SAUVEGARDE DU FICHIER =====
     public static void load(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), HOLO_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.HOLOGRAMMES, HOLO_FILE);
         if (!file.exists()) {
             return;
         }
@@ -72,7 +74,7 @@ public final class MarketHolograms {
     }
 
     private static void save(JavaPlugin plugin) {
-        File file = new File(plugin.getDataFolder(), HOLO_FILE);
+        File file = DossiersDonnees.fichier(plugin, DossiersDonnees.HOLOGRAMMES, HOLO_FILE);
         try (FileWriter writer = new FileWriter(file)) {
             gson.toJson(emplacements, writer);
         } catch (IOException e) {

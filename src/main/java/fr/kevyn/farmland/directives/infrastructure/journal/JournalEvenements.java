@@ -1,5 +1,6 @@
 package fr.kevyn.farmland.directives.infrastructure.journal;
 
+import fr.kevyn.farmland.persistance.DossiersDonnees;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -19,7 +20,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Journal des événements de jeu (plugins/Farmland/evenements.log).
+ * Journal des événements de jeu (plugins/Farmland/journal/evenements.log).
  *
  * Les méthodes appelées par le jeu (enregistrer, enregistrerDetail, cumuler,
  * finJoueur) ne lèvent JAMAIS d'erreur et ne font qu'ajouter en mémoire :
@@ -110,7 +111,7 @@ public final class JournalEvenements {
         retentionJours = Math.max(1, p.getConfig().getInt("journal.retention-jours", 30));
 
         synchronized (VERROU) {
-            dossier = p.getDataFolder();
+            dossier = DossiersDonnees.dossier(p, DossiersDonnees.JOURNAL);
             dateFichier = null;
             if (!actif) {
                 viderFile();
