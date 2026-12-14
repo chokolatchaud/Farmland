@@ -8,6 +8,7 @@ import fr.kevyn.farmland.directives.infrastructure.MessageColor;
 import fr.kevyn.farmland.directives.plot.gestion.Meteo;
 import fr.kevyn.farmland.directives.plot.gestion.PlotBordure;
 import fr.kevyn.farmland.directives.infrastructure.DebugLog;
+import fr.kevyn.farmland.directives.plot.commands.PlotAdminCommands;
 import fr.kevyn.farmland.directives.plot.commands.Plotcommands;
 import fr.kevyn.farmland.directives.plot.interfaces.MenuPlotConfig;
 import fr.kevyn.farmland.directives.plot.interfaces.MenuPlotUpgrade;
@@ -53,9 +54,10 @@ public final class Plotinventory implements Listener {
         if (clickedItem == null || clickedItem.getType() == Material.AIR) return;
 
         // Visite d'un plot depuis le menu.
-        if (gameMenu.getTypemenu() == TypeMenu.PLOTVISIT
+        boolean visiteAdmin = gameMenu.getTypemenu() == TypeMenu.PLOTVISIT_ADMIN;
+        if ((gameMenu.getTypemenu() == TypeMenu.PLOTVISIT || visiteAdmin)
                 && clickedItem.getType() == Material.PLAYER_HEAD) {
-            handlePlotVisit(player, clickedItem);
+            handlePlotVisit(player, clickedItem, visiteAdmin);
             return;
         }
 
@@ -233,20 +235,27 @@ public final class Plotinventory implements Listener {
         }
 
         // ── PLOTVISIT navigation ──────────────────────────────────────────────
-        else if (gameMenu.getTypemenu() == TypeMenu.PLOTVISIT) {
+        else if (gameMenu.getTypemenu() == TypeMenu.PLOTVISIT || gameMenu.getTypemenu() == TypeMenu.PLOTVISIT_ADMIN) {
             // La page vient du menu ouvert : chaque ouverture de /plot visit repart de la page 1.
             int p = gameMenu.getPage();
+            boolean admin = gameMenu.getTypemenu() == TypeMenu.PLOTVISIT_ADMIN;
+            String nomMenu = admin ? PlotAdminCommands.TITRE_VISITE_ADMIN : "Visiter un plot";
             if (customItemType == CustomItemType.ARROW_NEXT) {
-                Inventory newInventory = MenuPlotVisit.createmenuplotvisit("Visiter un plot", p + 1, player);
+                Inventory newInventory = MenuPlotVisit.createmenuplotvisit(nomMenu, p + 1, player, admin);
                 if (newInventory != null) player.openInventory(newInventory);
             } else if (customItemType == CustomItemType.ARROW_PREV && p > 1) {
-                Inventory newInventory = MenuPlotVisit.createmenuplotvisit("Visiter un plot", p - 1, player);
+                Inventory newInventory = MenuPlotVisit.createmenuplotvisit(nomMenu, p - 1, player, admin);
                 if (newInventory != null) player.openInventory(newInventory);
             }
         }
     }
 
-    private void handlePlotVisit(Player player, ItemStack clickedItem) {
+    private void handlePlotVisit(Player player, ItemStack clickedItem, boolean visiteAdmin) {
+        // Le menu admin n'est ouvert que par /plotadmin (farmland.moderation) : on revérifie quand même.
+        if (visiteAdmin && !player.hasPermission(PlotAdminCommands.PERMISSION)) {
+            player.closeInventory();
+            return;
+        }
         if (!(clickedItem.getItemMeta() instanceof SkullMeta)) {
             return;
         }
@@ -261,7 +270,7 @@ public final class Plotinventory implements Listener {
         PlayerServer targetServer =
                 PlayerserverHashMap.getInstance().getplayerHaspMaps(owningPlayer.getUniqueId());
         // Même logique que /plot visit <nom> : contrôle "privé", chargement du plot, teleportSafe.
-        if (Plotcommands.visiterPlot(plugin, player, targetServer)) {
+        if (Plotcommands.visiterPlot(plugin, player, targetServer, visiteAdmin)) {
             // Fermeture au tick suivant : on ne ferme pas un inventaire pendant son propre clic.
             Bukkit.getScheduler().runTask(plugin, () -> player.closeInventory());
         }

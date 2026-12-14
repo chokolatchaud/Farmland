@@ -413,6 +413,14 @@ public final class Plotcommands implements CommandExecutor {
      * Retourne true si la téléportation est lancée (ou le plot en cours de chargement).
      */
     public static boolean visiterPlot(FarmlandMain plugin, Player player, PlayerServer target) {
+        return visiterPlot(plugin, player, target, false);
+    }
+
+    /**
+     * ignorerPrive : visite admin (/plotadmin v), le plot privé est visitable et la visite
+     * est notée dans le journal. Ne donne aucun droit de construire.
+     */
+    public static boolean visiterPlot(FarmlandMain plugin, Player player, PlayerServer target, boolean ignorerPrive) {
         if (target == null || target.getPlotdata() == null) {
             player.sendMessage(MessageColor.RED.apply("Erreur : plot introuvable !"));
             return false;
@@ -426,8 +434,12 @@ public final class Plotcommands implements CommandExecutor {
 
         if (target.getPlotdata().getPrivateplot()
                 && !target.getUuid().equals(player.getUniqueId())) {
-            player.sendMessage(MessageColor.RED.apply("Ce plot est privé !"));
-            return false;
+            if (!ignorerPrive) {
+                player.sendMessage(MessageColor.RED.apply("Ce plot est privé !"));
+                return false;
+            }
+            JournalEvenements.enregistrer("plotadmin_visite", player.getName(), "plot de " + target.getName() + " (privé)");
+            player.sendMessage(MessageColor.GRAY.apply("Visite admin d'un plot privé (notée dans le journal)."));
         }
 
         World targetPlotWorld = Plot.getWorldforname(plotName);

@@ -33,11 +33,16 @@ public class MenuPlotVisit {
 
 	// viewer : le joueur qui ouvre le menu (son propre plot privé reste visitable).
 	public static Inventory createmenuplotvisit(String name, int page, Player viewer) {
+		return createmenuplotvisit(name, page, viewer, false);
+	}
+
+	// admin : menu ouvert par /plotadmin v, un clic entre aussi sur les plots privés.
+	public static Inventory createmenuplotvisit(String name, int page, Player viewer, boolean admin) {
         if (page < 1) page = 1;
 
         String titre = MessageColor.DARK_GREEN.apply(name) + MessageColor.DARK_GRAY.apply(" | Page " + page);
         Inventory inv = Bukkit.createInventory(null, 54, fr.kevyn.farmland.directives.infrastructure.Glyphes.titreAvecFond(fr.kevyn.farmland.directives.infrastructure.Glyphes.FOND_GRILLE, titre));
-        GameMenu plotvisit = new GameMenu(inv, TypeMenu.PLOTVISIT);
+        GameMenu plotvisit = new GameMenu(inv, admin ? TypeMenu.PLOTVISIT_ADMIN : TypeMenu.PLOTVISIT);
         plotvisit.setPage(page);
 
         int playersPerPage = 45; // slots 0 à 44
@@ -60,7 +65,7 @@ public class MenuPlotVisit {
         List<PlayerServer> playersToShow = allPlayers.subList(startIndex, endIndex);
 
         for (PlayerServer ps : playersToShow) {
-            inv.setItem(slot++, creerTetePlot(ps, viewer));
+            inv.setItem(slot++, creerTetePlot(ps, viewer, admin));
         }
 
         // NAVIGATION - Page précédente
@@ -89,7 +94,7 @@ public class MenuPlotVisit {
     }
 
     // Tête du propriétaire : nom coloré et description. Un plot privé est affiché en gris.
-    private static ItemStack creerTetePlot(PlayerServer ps, Player viewer) {
+    private static ItemStack creerTetePlot(PlayerServer ps, Player viewer, boolean admin) {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta meta = (SkullMeta) head.getItemMeta();
         if (meta == null) return head;
@@ -126,7 +131,8 @@ public class MenuPlotVisit {
             meta.setDisplayName(MessageColor.DARK_GRAY.apply("Plot de " + ps.getName()));
             lore.add(MessageColor.GRAY.apply("Accès : ") + MessageColor.RED.apply("Privé"));
             lore.add("");
-            lore.add(MessageColor.DARK_GRAY.apply("Ce plot ne peut pas être visité"));
+            lore.add(admin ? MessageColor.YELLOW.apply("Clique pour visiter (admin)")
+                    : MessageColor.DARK_GRAY.apply("Ce plot ne peut pas être visité"));
         } else {
             meta.setDisplayName(mise > 0 ? MessageColor.GOLD.apply("★ Plot de " + ps.getName())
                     : MessageColor.GREEN.apply("Plot de " + ps.getName()));
