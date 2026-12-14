@@ -78,6 +78,7 @@ public class ChatListener implements Listener {
         else if (prefix.contains("Mod")) tabPrefix = MessageColor.YELLOW.apply("M-");
         else if (prefix.contains("Buildeur")) tabPrefix = MessageColor.GREEN.apply("B-");
         else if (prefix.contains("Joueur")) tabPrefix = MessageColor.GRAY.apply("J-");
+        else if (prefix.contains("Dev")) tabPrefix = MessageColor.GOLD.apply("D-");
 
         // Nom complet pour le tab (pseudo entier + préfixe 1 lettre)
         String tabName = tabPrefix + player.getName();
