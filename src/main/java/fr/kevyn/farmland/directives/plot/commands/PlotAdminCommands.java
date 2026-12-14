@@ -7,6 +7,7 @@ import fr.kevyn.farmland.doonees.plots.PlotData;
 import fr.kevyn.farmland.persistance.joueurs.PlayerSave;
 import fr.kevyn.farmland.directives.plot.gestion.Plot;
 import fr.kevyn.farmland.directives.plot.gestion.PlotBordure;
+import fr.kevyn.farmland.directives.plot.interfaces.MenuPlotVisit;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -38,6 +39,10 @@ public final class PlotAdminCommands implements CommandExecutor {
     private static final long PLOT_LOAD_DELAY_TICKS = 60L;
     private static final long RESET_RELOAD_DELAY_TICKS = 100L;
 
+    /** Permission de /plotadmin (plugin.yml), revérifiée au clic dans le menu de visite admin. */
+    public static final String PERMISSION = "farmland.moderation";
+    public static final String TITRE_VISITE_ADMIN = "Visite admin";
+
     private final FarmlandMain plugin;
 
     public PlotAdminCommands(FarmlandMain plugin) {
@@ -52,6 +57,7 @@ public final class PlotAdminCommands implements CommandExecutor {
         if (args.length == 0) {
             sender.sendMessage("§6/plotadmin info <joueur> §7- infos du plot");
             sender.sendMessage("§6/plotadmin tp <joueur> §7- te teleporte sur son plot");
+            sender.sendMessage("§6/plotadmin v [joueur] §7- menu de visite, plots prives compris");
             sender.sendMessage("§6/plotadmin border <joueur> <valeur> §7- force la taille de bordure");
             sender.sendMessage("§6/plotadmin upgrade <joueur> <rang> §7- force le rang d'upgrade");
             sender.sendMessage("§6/plotadmin privacy <joueur> <true|false> §7- force la confidentialite");
@@ -63,6 +69,8 @@ public final class PlotAdminCommands implements CommandExecutor {
         switch (args[0].toLowerCase()) {
             case "info": return infoCommand(sender, args);
             case "tp": return tpCommand(sender, args);
+            case "v":
+            case "visit": return visitCommand(sender, args);
             case "border": return borderCommand(sender, args);
             case "upgrade": return upgradeCommand(sender, args);
             case "privacy": return privacyCommand(sender, args);
@@ -138,6 +146,22 @@ public final class PlotAdminCommands implements CommandExecutor {
 
         admin.teleport(plotWorld.getSpawnLocation());
         admin.sendMessage("§aTéléporté sur le plot de " + ps.getName() + " !");
+        return true;
+    }
+
+    /** /plotadmin v : menu de /plot visit sans le blocage des plots privés. /plotadmin v <joueur> : visite directe. */
+    private boolean visitCommand(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player admin)) {
+            sender.sendMessage("§cSeul un joueur peut utiliser cette commande !");
+            return true;
+        }
+        if (args.length >= 2) {
+            PlayerServer ps = getTarget(sender, args[1]);
+            if (ps == null) return true;
+            Plotcommands.visiterPlot(plugin, admin, ps, true);
+            return true;
+        }
+        admin.openInventory(MenuPlotVisit.createmenuplotvisit(TITRE_VISITE_ADMIN, 1, admin, true));
         return true;
     }
 
