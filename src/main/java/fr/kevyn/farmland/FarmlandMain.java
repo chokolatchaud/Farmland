@@ -5,7 +5,6 @@ import fr.kevyn.farmland.directives.infrastructure.journal.JournalEvenements;
 import java.util.logging.Level;
 import fr.kevyn.farmland.directives.gameplay.evenement.JoinAndleaveEvent;
 import fr.kevyn.farmland.infrastructure.ModuleLoader;
-import fr.kevyn.farmland.persistance.DossiersDonnees;
 import fr.kevyn.farmland.persistance.joueurs.PlayerSave;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -21,7 +20,6 @@ public final class FarmlandMain extends JavaPlugin {
     public void onEnable() {
         getLogger().info("----- Plugin activé -----");
         saveDefaultConfig();
-        rangerFichiers();
         getServer().getPluginManager().registerEvents(new JoinAndleaveEvent(this), this);
         messagediscord.init(this);
         if (!loadPlayerData()) {
@@ -30,16 +28,6 @@ public final class FarmlandMain extends JavaPlugin {
         }
         messagediscord.sendmessage("Le plugin vient de s'allumer", "statut");
         ModuleLoader.load(this);
-    }
-
-    /**
-     * Migration : déplace les anciens fichiers de la racine de plugins/Farmland dans
-     * leurs sous-dossiers (DossiersDonnees), avant que les modules ne les lisent.
-     */
-    private void rangerFichiers() {
-        for (String ligne : DossiersDonnees.migrer(getDataFolder())) {
-            getLogger().info("[Rangement] " + ligne);
-        }
     }
 
     /**
