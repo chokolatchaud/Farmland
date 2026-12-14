@@ -6,10 +6,19 @@ import fr.kevyn.farmland.doonees.plots.PlotData;
 import org.bukkit.GameRules;
 import org.bukkit.World;
 
+import java.util.UUID;
+
 public class PlotInit {
 
     public static void init(World world) {
-            PlayerServer playerServer = PlayerserverHashMap.getInstance().getplayerHaspMaps(world.getName());
+            // Le monde d'un plot porte l'UUID du joueur. Avant, ce nom était cherché comme
+            // un pseudo : jamais trouvé, donc ni bordure ni météo appliquées au chargement
+            // (un nouveau joueur restait sans bordure jusqu'à sa reconnexion).
+            UUID uuid = uuidDuMonde(world.getName());
+            if (uuid == null) {
+                return;
+            }
+            PlayerServer playerServer = PlayerserverHashMap.getInstance().getplayerHaspMaps(uuid);
             if(playerServer == null) {
                 return;
             }
@@ -38,5 +47,17 @@ public class PlotInit {
             world.getWorldBorder().setSize(plotData.getWorldborder());
         }
 
+    }
+
+    /** UUID du joueur à partir du nom du monde de son plot, ou null si ce n'est pas un plot. */
+    static UUID uuidDuMonde(String nomMonde) {
+        if (nomMonde == null) {
+            return null;
+        }
+        try {
+            return UUID.fromString(nomMonde);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 }
