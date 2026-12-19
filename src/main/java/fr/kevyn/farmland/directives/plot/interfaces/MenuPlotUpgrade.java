@@ -15,11 +15,12 @@ import fr.kevyn.farmland.doonees.joueurs.PlayerServer;
 
 public class MenuPlotUpgrade {
 
-    // Prix de base des upgrades dans l'ordre, pour UN palier (21 upgrades)
-    private static final int[] UPGRADE_COSTS = {50, 50, 50, 50, 50, 50, 50, 65, 65, 65, 65, 65, 65, 65, 100, 100, 100, 100, 100, 100, 100};
+    /** Les premiers agrandissements restent a prix fixe, pour ne pas decourager les nouveaux */
+    private static final int RANGS_DEBUT = 7;
+    private static final int PRIX_DEBUT = 50;
 
     /** Nombre d'upgrades affiches par palier (le systeme est infini au-dela) */
-    private static final int UPGRADES_PER_PAGE = UPGRADE_COSTS.length; // 21
+    private static final int UPGRADES_PER_PAGE = 21;
 
     /** Le systeme est infini : conserve pour compatibilite mais n'est plus une limite dure */
     public static int getMaxUpgrades() {
@@ -28,14 +29,15 @@ public class MenuPlotUpgrade {
 
     /**
      * Cout reel (cote serveur) de l'upgrade au rang absolu donne.
-     * Palier 0 (rangs 0-20) = prix de base. Palier 1 (rangs 21-41) = prix +20.
-     * Palier 2 (rangs 42-62) = prix +40. Et ainsi de suite, a l'infini.
+     * Rangs 0 a 6 : prix fixe. Ensuite, 0,50 $FB par bloc de terrain gagne, a l'infini :
+     * passer de (50 + 5 x rang) a 5 blocs de plus ajoute 525 + 50 x rang blocs,
+     * soit 437 $FB au rang 7, puis 25 $FB de plus a chaque rang.
      */
     public static int getCost(int rank) {
         if (rank < 0) return -1;
-        int page = rank / UPGRADES_PER_PAGE;
-        int posInPage = rank % UPGRADES_PER_PAGE;
-        return UPGRADE_COSTS[posInPage] + page * 20;
+        if (rank < RANGS_DEBUT) return PRIX_DEBUT;
+        int blocsGagnes = 525 + 50 * rank;
+        return blocsGagnes / 2;
     }
 	
 	public static Inventory createmenuplotUpgrade(String name, int page, PlayerServer playerserver) {

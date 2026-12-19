@@ -152,7 +152,7 @@ public final class Plotinventory implements Listener {
 
                 // nouveau palier atteint : prevenir le joueur que les prix montent
                 if ((rank + 1) % upgradesPerPage == 0) {
-                    player.sendMessage(MessageColor.GOLD.apply("✦ Nouveau palier ! Les prix des prochains upgrades montent de 20 $FB."));
+                    player.sendMessage(MessageColor.GOLD.apply("✦ Nouveau palier ! Chaque agrandissement coûte 25 $FB de plus que le précédent."));
                 }
 
                 player.closeInventory();

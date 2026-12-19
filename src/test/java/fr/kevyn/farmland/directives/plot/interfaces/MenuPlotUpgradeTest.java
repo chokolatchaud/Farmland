@@ -8,19 +8,33 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class MenuPlotUpgradeTest {
 
     @Test
-    void prixDuPremierPalier() {
-        assertEquals(50, MenuPlotUpgrade.getCost(0));
-        assertEquals(50, MenuPlotUpgrade.getCost(6));
-        assertEquals(65, MenuPlotUpgrade.getCost(7));
-        assertEquals(100, MenuPlotUpgrade.getCost(20));
+    void lesSeptPremiersRestentACinquante() {
+        for (int r = 0; r < 7; r++) assertEquals(50, MenuPlotUpgrade.getCost(r), "rang " + r);
     }
 
     @Test
-    void chaquePalierAjouteVingt() {
-        assertEquals(70, MenuPlotUpgrade.getCost(21));   // palier 2
-        assertEquals(120, MenuPlotUpgrade.getCost(41));
-        assertEquals(90, MenuPlotUpgrade.getCost(42));   // palier 3
-        assertEquals(50 + 10 * 20, MenuPlotUpgrade.getCost(210)); // palier 11
+    void prixSelonLeTerrainGagneDesLeHuitieme() {
+        assertEquals(437, MenuPlotUpgrade.getCost(7));    // 85 -> 90 : 875 blocs
+        assertEquals(762, MenuPlotUpgrade.getCost(20));   // 150 -> 155 : 1 525 blocs
+        assertEquals(787, MenuPlotUpgrade.getCost(21));   // palier 2 : pas de saut
+        assertEquals(2862, MenuPlotUpgrade.getCost(104));
+        assertEquals(5487, MenuPlotUpgrade.getCost(209));
+    }
+
+    @Test
+    void chaqueRangCouteVingtCinqDePlus() {
+        for (int r = 8; r < 1000; r++) {
+            assertEquals(25, MenuPlotUpgrade.getCost(r) - MenuPlotUpgrade.getCost(r - 1), "rang " + r);
+        }
+    }
+
+    @Test
+    void prixEgalALaMoitieDeLaSurfaceGagnee() {
+        for (int r = 7; r < 1000; r++) {
+            int avant = 50 + 5 * r;
+            int apres = avant + 5;
+            assertEquals((apres * apres - avant * avant) / 2, MenuPlotUpgrade.getCost(r), "rang " + r);
+        }
     }
 
     @Test
@@ -29,9 +43,16 @@ class MenuPlotUpgradeTest {
     }
 
     @Test
-    void coutTotalDuPremierPalier() {
+    void coutsTotaux() {
+        assertEquals(350, total(7));        // 85 x 85
+        assertEquals(8_743, total(21));     // 155 x 155
+        assertEquals(63_322, total(63));    // 365 x 365
+        assertEquals(601_636, total(210));  // 1 100 x 1 100
+    }
+
+    private static int total(int rangs) {
         int total = 0;
-        for (int r = 0; r < MenuPlotUpgrade.getMaxUpgrades(); r++) total += MenuPlotUpgrade.getCost(r);
-        assertEquals(7 * 50 + 7 * 65 + 7 * 100, total); // 1 505 $FB pour +105 de bordure
+        for (int r = 0; r < rangs; r++) total += MenuPlotUpgrade.getCost(r);
+        return total;
     }
 }
