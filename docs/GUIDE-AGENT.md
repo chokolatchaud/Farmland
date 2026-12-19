@@ -29,7 +29,7 @@ Il ne peut pas : jouer au jeu (menus, téléportations, course de bateaux), se c
 1. L'agent modifie, compile, lance les tests, teste sur le serveur de test, commite en local.
 2. Je teste en jeu sur le serveur de test.
 3. Je déploie le jar en SFTP sur le vrai serveur et je teste là-bas.
-4. Si tout est bon, je fusionne dans `master` et je pousse. Le push est la dernière étape.
+4. Si tout est bon, je pousse la branche, j'ouvre une pull request et je la fusionne quand les tests sont verts (section 7). C'est la dernière étape.
 
 ## 4. Mes tests en jeu (serveur de test)
 
@@ -61,22 +61,40 @@ Pour tester en joueur normal : `deop MonPseudo` dans la console du serveur de te
 |---|---|
 | Le jar casse la prod | Arrêter, remettre l'ancien jar, redémarrer |
 | Un commit local est mauvais | `git revert <hash>` (annule sans effacer l'historique) |
+| Un commit déjà dans `master` est mauvais | Bouton **Revert** de sa pull request sur GitHub, puis fusionner la nouvelle pull request |
 | La branche part mal | `git checkout master`, la branche peut être abandonnée |
 | Le serveur de test est abîmé | Arrêter, supprimer `C:\farmland-test`, recopier `C:\farmland-test-backup` |
 
 Ne jamais utiliser `git reset --hard` ni de force-push sans bien comprendre. L'agent n'y est pas autorisé.
 
-## 7. Fusionner et pousser (après validation en prod)
+## 7. Fusionner avec une pull request (après validation en prod)
 
-```
-git status
-git checkout master
-git merge agent/<sujet>
-git log --oneline -6
-git push origin master
-```
+`master` est protégé : un push direct est refusé. Tout passe par une pull request, avec les tests au vert.
 
-Le push déclenche la CI et la notification Discord. Le dépôt est public : aucun secret dans le code, la config ou un commit.
+1. Pousser la branche et ouvrir la pull request :
+   ```
+   git status
+   git switch agent/<sujet>
+   git push -u origin agent/<sujet>
+   gh pr create --base master --fill
+   ```
+2. Attendre que le contrôle « Maven build » soit vert (environ une minute) :
+   ```
+   gh pr checks --watch
+   ```
+3. Fusionner, avec le bouton **Merge pull request** sur GitHub ou avec :
+   ```
+   gh pr merge --merge
+   ```
+4. Mettre mon dossier à jour :
+   ```
+   git switch master
+   git pull --ff-only
+   ```
+
+Si c'est rouge : corriger sur la même branche, commiter et pousser. La pull request se met à jour et les tests repartent.
+
+La fusion déclenche la notification Discord. Le dépôt est public : aucun secret dans le code, la config ou un commit.
 
 ## 8. Quand quelque chose tourne mal
 
@@ -92,12 +110,13 @@ Le push déclenche la CI et la notification Discord. Le dépôt est public : auc
 - **Merge fast-forward** : `master` avance simplement jusqu'au dernier commit de la branche.
 - **Revert** : un nouveau commit qui annule un ancien.
 - **Push** : envoyer mes commits sur GitHub.
+- **Pull request** : demander à faire entrer une branche dans `master`. GitHub lance les tests avant la fusion.
 - **Jar shaded** : le jar qui embarque OkHttp. C'est `farmland-1.1.0.jar`, pas `original-*`.
 
 ## 10. État du projet constaté (7 novembre 2026)
 
 - Prod : Paper 26.1.2 build 74. Le `pom.xml` compile contre 26.2.build.87. Le projet compile aussi contre 26.1.2.
-- 22 tests JUnit (marché), mais la CI les saute (`-DskipTests`). `MarketCalcTask.recalculer()` est en visibilité package pour être testée ; cas couverts : plus de 20 ventes, moins de 5 ventes à coefficient < 100, moins de 5 ventes à coefficient ≥ 100 (inchangé), entre 5 et 20 ventes, bornes 50 et 150, troncature des entiers.
+- 22 tests JUnit (marché), mais la CI les saute (`-DskipTests`) ; corrigé le 19/12/2026, la CI les lance pour les deux versions. `MarketCalcTask.recalculer()` est en visibilité package pour être testée ; cas couverts : plus de 20 ventes, moins de 5 ventes à coefficient < 100, moins de 5 ventes à coefficient ≥ 100 (inchangé), entre 5 et 20 ventes, bornes 50 et 150, troncature des entiers.
 - Sans RoseStacker, le listener de protection des plots ne se charge pas : à garder en tête, à corriger plus tard avec validation.
 - Dette connue :
   - `printStackTrace()` dans 10 fichiers (17 appels). Les logs de debug et les `System.out` ont été retirés (commit `ca06da3`) ;
