@@ -41,6 +41,7 @@ public enum CustomItemType {
     // Aventure (/aventure) : icônes du resource pack, textures_2d/aventure*.png
     AVENTURE("custom:aventure", "Aventure", Material.COMPASS),
     AVENTURE_CARNET("custom:aventure_carnet", "Carnet de trouvailles", Material.BOOK),
+    AVENTURE_COMPAGNON("custom:aventure_compagnon", "Compagnons", Material.BONE),
     GUIDE_PLOT("custom:guide_plot", "Ton plot", Material.GRASS_BLOCK),
     GUIDE_METIERS("custom:guide_metiers", "Les métiers", Material.IRON_PICKAXE),
     GUIDE_VENDRE("custom:guide_vendre", "Vendre", Material.GOLD_NUGGET),

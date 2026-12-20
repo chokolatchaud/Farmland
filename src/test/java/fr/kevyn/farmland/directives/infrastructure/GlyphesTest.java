@@ -53,5 +53,6 @@ class GlyphesTest {
     void fondsDeLAventure() {
         // Alignés sur glyphes.json : E10C à E10F
         assertEquals(0xE10C, Glyphes.FOND_CARNET.charAt(0));
+        assertEquals(0xE10D, Glyphes.FOND_COMPAGNONS.charAt(0));
     }
 }

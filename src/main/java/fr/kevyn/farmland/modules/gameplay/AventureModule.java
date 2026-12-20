@@ -7,6 +7,8 @@ import fr.kevyn.farmland.directives.gameplay.aventure.AventureCommand;
 import fr.kevyn.farmland.directives.gameplay.aventure.AventureListener;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Carnet;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.PageCarnet;
+import fr.kevyn.farmland.directives.gameplay.aventure.compagnons.Compagnons;
+import fr.kevyn.farmland.directives.gameplay.aventure.compagnons.PageCompagnons;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 
@@ -33,9 +35,14 @@ public final class AventureModule {
             Carnet.activer();
             Aventure.ajouterPage(new PageCarnet());
         }
+        if (Aventure.active("compagnons")) {
+            Compagnons.activer();
+            Aventure.ajouterPage(new PageCompagnons());
+            evenements.registerEvents(new Compagnons(), plugin);
+        }
 
         plugin.getCommand("aventure").setExecutor(new AventureCommand(null));
-        for (String page : new String[] {"carnet"}) {
+        for (String page : new String[] {"carnet", "compagnon"}) {
             plugin.getCommand(page).setExecutor(new AventureCommand(page));
         }
         plugin.getCommand("aventureadmin").setExecutor(new AventureAdminCommand());
@@ -46,6 +53,7 @@ public final class AventureModule {
 
     /** À l'arrêt du serveur (ne lève jamais d'erreur). */
     public static void arreter() {
+        Compagnons.retirerTous();
         Aventure.sauvegarderMaintenant();
     }
 }
