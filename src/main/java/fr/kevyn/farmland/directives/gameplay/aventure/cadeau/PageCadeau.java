@@ -6,6 +6,7 @@ import fr.kevyn.farmland.directives.gameplay.aventure.MenuAventure;
 import fr.kevyn.farmland.directives.gameplay.aventure.PageAventure;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Carnet;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Rarete;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
 import fr.kevyn.farmland.directives.gameplay.missions.MissionsCalc;
 import fr.kevyn.farmland.directives.gameplay.objet.CustomItemType;
 import fr.kevyn.farmland.directives.infrastructure.Glyphes;
@@ -109,7 +110,7 @@ public final class PageCadeau implements PageAventure, Listener {
     public void onConnexion(PlayerJoinEvent event) {
         Player joueur = event.getPlayer();
         Bukkit.getScheduler().runTaskLater(Aventure.getPlugin(), () -> {
-            if (!joueur.isOnline() || !disponible(joueur)) return;
+            if (!joueur.isOnline() || !disponible(joueur) || DebutGuide.enCours(joueur)) return;
             joueur.sendMessage(Component.text("✦ Ton cadeau du jour t'attend", NamedTextColor.RED)
                     .append(Component.text(" — clique ici pour l'ouvrir", NamedTextColor.GRAY))
                     .clickEvent(ClickEvent.runCommand("/cadeau")));

@@ -209,7 +209,7 @@ commands:
 
   guide:
     description: Guide du serveur (l'essentiel) ; /guide livre pour tout de A à Z
-    usage: /guide [livre]
+    usage: /guide [livre|missions|passer]
     permission: farmland.gamecommands
     permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
 
@@ -260,7 +260,7 @@ commands:
 
   aventureadmin:
     description: Donner des trouvailles ou effacer les données Aventure d'un joueur
-    usage: "/aventureadmin <trouvaille|reset> <joueur> [nom|metier|tout]"
+    usage: "/aventureadmin <trouvaille|debut|reset> <joueur> [nom|metier|tout]"
     permission: farmland.admin
     permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
 

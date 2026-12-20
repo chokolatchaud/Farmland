@@ -1,6 +1,7 @@
 package fr.kevyn.farmland.modules.gameplay;
 
 import fr.kevyn.farmland.FarmlandMain;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
 import fr.kevyn.farmland.directives.gameplay.guide.GuideAdminCommand;
 import fr.kevyn.farmland.directives.gameplay.guide.GuideCommand;
 import fr.kevyn.farmland.directives.gameplay.guide.GuideHolograms;
@@ -48,7 +49,7 @@ public final class GuideModule implements Listener {
         if (joueur.hasPlayedBefore()) return;
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!joueur.isOnline()) return;
-            GuideCommand.envoyerGuide(joueur);
+            if (!DebutGuide.enCours(joueur)) GuideCommand.envoyerGuide(joueur); // le début guidé le remplace
             GuideLivre.donnerSiAbsent(joueur);
         }, DELAI_PREMIERE_CONNEXION);
     }

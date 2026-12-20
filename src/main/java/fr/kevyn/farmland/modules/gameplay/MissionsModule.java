@@ -1,6 +1,7 @@
 package fr.kevyn.farmland.modules.gameplay;
 
 import fr.kevyn.farmland.FarmlandMain;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
 import fr.kevyn.farmland.directives.gameplay.missions.Missions;
 import fr.kevyn.farmland.directives.gameplay.missions.MissionsCalc;
 import fr.kevyn.farmland.directives.gameplay.missions.ProgressionJour;
@@ -41,7 +42,7 @@ public final class MissionsModule implements Listener {
     public void onConnexion(PlayerJoinEvent event) {
         Player joueur = event.getPlayer();
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (!joueur.isOnline()) return;
+            if (!joueur.isOnline() || DebutGuide.enCours(joueur)) return;
             ProgressionJour p = Missions.progressionDuJour(joueur.getUniqueId());
             int faites = p.nombreFaites();
             if (faites >= MissionsCalc.NB_MISSIONS) return;

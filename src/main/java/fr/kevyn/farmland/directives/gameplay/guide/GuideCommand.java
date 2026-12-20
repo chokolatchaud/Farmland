@@ -1,5 +1,6 @@
 package fr.kevyn.farmland.directives.gameplay.guide;
 
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
 import fr.kevyn.farmland.directives.infrastructure.MessageColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -11,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * /guide        -> ouvre le menu du guide (personnalisé) ; depuis la console : le résumé
  * /guide livre  -> redonne l'objet Guide (un seul dans l'inventaire)
+ * /guide passer -> arrête le début de partie guidé
  */
 public final class GuideCommand implements CommandExecutor {
 
@@ -37,6 +39,12 @@ public final class GuideCommand implements CommandExecutor {
         }
         if (args.length >= 1 && args[0].equalsIgnoreCase("missions")) {
             GuideMenuListener.ouvrir(plugin, joueur, GuideMenu.Page.MISSIONS, false);
+            return true;
+        }
+        if (args.length >= 1 && args[0].equalsIgnoreCase("passer")) {
+            joueur.sendMessage(DebutGuide.passer(joueur)
+                    ? MessageColor.YELLOW.apply("Début de partie ignoré. Ton guide reste disponible avec /guide.")
+                    : MessageColor.GRAY.apply("Tu n'as pas de début de partie en cours."));
             return true;
         }
         GuideMenuListener.ouvrir(plugin, joueur, GuideMenu.Page.ACCUEIL, false);
