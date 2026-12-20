@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.gameplay.aventure;
 
+import fr.kevyn.farmland.directives.gameplay.guide.GuideMenu;
+import fr.kevyn.farmland.directives.gameplay.guide.GuideMenuListener;
 import fr.kevyn.farmland.directives.infrastructure.MessageColor;
 import fr.kevyn.farmland.doonees.joueurs.PlayerserverHashMap;
 import org.bukkit.command.Command;
@@ -8,10 +10,10 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-/** /aventure, /carnet, /compagnon, /commandes, /cadeau : ouvrent une page du menu. */
+/** /carnet, /compagnon, /commandes, /cadeau : ouvrent leur page. /aventure ouvre le guide, seul menu d'accueil. */
 public final class AventureCommand implements CommandExecutor {
 
-    private final String page; // null = accueil
+    private final String page; // null = accueil du guide
 
     public AventureCommand(String page) {
         this.page = page;
@@ -28,11 +30,15 @@ public final class AventureCommand implements CommandExecutor {
             joueur.sendMessage(MessageColor.RED.apply("Tes données ne sont pas encore chargées, réessaie."));
             return true;
         }
-        if (page != null && Aventure.page(page) == null) {
+        if (page == null) {
+            GuideMenuListener.ouvrir(Aventure.getPlugin(), joueur, GuideMenu.Page.ACCUEIL, false);
+            return true;
+        }
+        if (Aventure.page(page) == null) {
             joueur.sendMessage(MessageColor.RED.apply("Cette activité est désactivée pour le moment."));
             return true;
         }
-        MenuAventure.ouvrir(joueur, page == null ? null : Aventure.page(page));
+        MenuAventure.ouvrir(joueur, Aventure.page(page));
         return true;
     }
 }
