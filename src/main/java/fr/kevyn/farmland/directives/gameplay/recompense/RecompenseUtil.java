@@ -2,6 +2,7 @@ package fr.kevyn.farmland.directives.gameplay.recompense;
 
 import fr.kevyn.farmland.directives.gameplay.menus.Outils;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Carnet;
+import fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree;
 import fr.kevyn.farmland.directives.gameplay.missions.Missions;
 import fr.kevyn.farmland.directives.gameplay.missions.TypeMission;
 
@@ -151,7 +152,7 @@ public class RecompenseUtil {
             joueur.sendMessage("§b⭐ Agriculteur niveau " + nouveauNiveau + " !");
         }
 
-        int jeton = tirerJetonsArme(nouveauNiveau);
+        int jeton = HeureDoree.jetons(JobType.AGRICULTEUR, tirerJetonsArme(nouveauNiveau));
         ps.addJetonAgriculteur(jeton);
 
         donnerRecompensesDeNiveaux(
@@ -188,7 +189,7 @@ public class RecompenseUtil {
             );
         }
 
-        int jeton = tirerJetonsArme(nouveauNiveau);
+        int jeton = HeureDoree.jetons(JobType.TUEUR, tirerJetonsArme(nouveauNiveau));
         ps.addJetonTueur(jeton);
         afficherProgression(joueur, ps, JobType.TUEUR, xp, jeton);
         Missions.avancer(joueur, TypeMission.TUEUR, 1);

@@ -103,6 +103,7 @@ public class HarvestFarmEvent implements Listener {
 				}
 			}
 			if (recoltes > 0) {
+				jetonsTotal = fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree.jetons(fr.kevyn.farmland.directives.infrastructure.JobType.FARMEUR, jetonsTotal);
 				ps.addJetonFarmeur(jetonsTotal);
 				RecompenseUtil.donnerRecompenseFarmeur(player, ps, 10 * recoltes, jetonsTotal);
 			}
@@ -112,7 +113,8 @@ public class HarvestFarmEvent implements Listener {
 
 
 		int niveauHoue = Math.max(1, ps.getHoueLevel());
-		int jeton = MultiplicateurUtil.tirerMultiplicateur(niveauHoue);
+		int jeton = fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree.jetons(
+				fr.kevyn.farmland.directives.infrastructure.JobType.FARMEUR, MultiplicateurUtil.tirerMultiplicateur(niveauHoue));
 		ps.addJetonFarmeur(jeton);
 		RecompenseUtil.donnerRecompenseFarmeur(player, ps, 10, jeton);
 

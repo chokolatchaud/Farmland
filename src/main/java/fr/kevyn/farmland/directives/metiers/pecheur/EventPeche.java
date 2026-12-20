@@ -37,7 +37,8 @@ public class EventPeche implements Listener {
 				return;
 
 			}
-			int jeton = jetonsPeche(ps.getCanneLevel());
+			int jeton = fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree.jetons(
+					fr.kevyn.farmland.directives.infrastructure.JobType.PECHEUR, jetonsPeche(ps.getCanneLevel()));
 			int xp = XP_PAR_ACTION * MULTIPLICATEUR_PECHE;
 			ps.addJetonPecheur(jeton);
 			RecompenseUtil.donnerRecompensePecheur(player, ps, xp, jeton); // XP et jetons annoncés dans la barre d'action
