@@ -5,7 +5,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-/** Une page du menu Aventure. L'identifiant sert aussi dans l'action « page:<id> ». */
+/** Une page de l'Aventure. L'identifiant sert aussi dans l'action « aventure:<id> » du guide. */
 public interface PageAventure {
 
     String id();
@@ -17,7 +17,7 @@ public interface PageAventure {
 
     int lignes();
 
-    /** Icône et résumé affichés sur l'accueil /aventure. */
+    /** Icône et résumé affichés sur l'accueil du guide. */
     ItemStack icone();
 
     String nom();
