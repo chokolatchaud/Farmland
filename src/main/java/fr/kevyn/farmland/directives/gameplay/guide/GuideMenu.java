@@ -148,6 +148,7 @@ public final class GuideMenu extends GameMenu {
                 "§f" + GuideTextes.prochainObjectif(aUnOutil, jetons, ps.getMoney(), cout)
         ), null);
 
+        bouton(13, CustomItemType.AVENTURE.create(), "§6§lAventure", List.of("§7Trouvailles, compagnons, commandes, cadeau du jour", "", "§eClic pour voir"), "cmd:aventure");
         bouton(19, CustomItemType.GUIDE_PLOT.create(), "§2§lTon plot", List.of("§7Ton monde, sa taille, l'agrandir", "", "§eClic pour voir"), "page:PLOT");
         bouton(21, CustomItemType.GUIDE_METIERS.create(), "§6§lLes métiers", List.of("§7Tes niveaux, tes outils", "", "§eClic pour voir"), "page:METIERS");
         bouton(23, CustomItemType.GUIDE_VENDRE.create(), "§3§lVendre", List.of("§7Tes jetons et les prix du marché", "", "§eClic pour voir"), "page:VENDRE");

@@ -219,6 +219,25 @@ commands:
     permission: farmland.admin
     permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
 
+  aventure:
+    description: Carnet, compagnons, commandes des villageois et cadeau du jour
+    usage: /aventure
+    permission: farmland.gamecommands
+    permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
+
+  carnet:
+    description: Ton carnet de trouvailles
+    usage: /carnet
+    aliases: [ trouvailles ]
+    permission: farmland.gamecommands
+    permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
+
+  aventureadmin:
+    description: Donner des trouvailles ou effacer les données Aventure d'un joueur
+    usage: "/aventureadmin <trouvaille|reset> <joueur> [nom|metier|tout]"
+    permission: farmland.admin
+    permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
+
 permissions:
   farmland.worldedit:
     description: Donne accès complet à WorldEdit
