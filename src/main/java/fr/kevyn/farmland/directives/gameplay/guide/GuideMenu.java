@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.gameplay.guide;
 
+import fr.kevyn.farmland.directives.gameplay.aventure.Aventure;
+import fr.kevyn.farmland.directives.gameplay.aventure.PageAventure;
 import fr.kevyn.farmland.directives.gameplay.menus.Outils;
 import fr.kevyn.farmland.directives.gameplay.missions.Missions;
 import fr.kevyn.farmland.directives.gameplay.missions.MissionsCalc;
@@ -42,6 +44,7 @@ import java.util.Map;
  * Actions des boutons (lues par GuideMenuListener) :
  *   "page:<PAGE>"     ouvre une page du guide
  *   "cmd:<commande>"  ferme le menu et lance la commande pour le joueur
+ *   "aventure:<id>"   ouvre une page de l'Aventure (carnet, compagnons...)
  *   "vente:<Metier>"  ouvre le menu de vente de ce jeton
  */
 public final class GuideMenu extends GameMenu {
@@ -50,6 +53,7 @@ public final class GuideMenu extends GameMenu {
 
     private static final DecimalFormat PRIX = new DecimalFormat("0.00", DecimalFormatSymbols.getInstance(Locale.FRANCE));
     private static final int RETOUR = 31;
+    private static final int[] SLOTS_AVENTURE = {10, 12, 14, 16};
 
     private final Page page;
     private final Map<Integer, String> actions = new HashMap<>();
@@ -148,7 +152,14 @@ public final class GuideMenu extends GameMenu {
                 "§f" + GuideTextes.prochainObjectif(aUnOutil, jetons, ps.getMoney(), cout)
         ), null);
 
-        bouton(13, CustomItemType.AVENTURE.create(), "§6§lAventure", List.of("§7Trouvailles, compagnons, commandes, cadeau du jour", "", "§eClic pour voir"), "cmd:aventure");
+        int i = 0;
+        for (PageAventure p : Aventure.pages()) {
+            if (i >= SLOTS_AVENTURE.length) break;
+            List<String> lore = new ArrayList<>(p.resume(joueur));
+            lore.add("");
+            lore.add("§eClic pour voir");
+            bouton(SLOTS_AVENTURE[i++], p.icone(), p.nom(), lore, "aventure:" + p.id());
+        }
         bouton(19, CustomItemType.GUIDE_PLOT.create(), "§2§lTon plot", List.of("§7Ton monde, sa taille, l'agrandir", "", "§eClic pour voir"), "page:PLOT");
         bouton(21, CustomItemType.GUIDE_METIERS.create(), "§6§lLes métiers", List.of("§7Tes niveaux, tes outils", "", "§eClic pour voir"), "page:METIERS");
         bouton(23, CustomItemType.GUIDE_VENDRE.create(), "§3§lVendre", List.of("§7Tes jetons et les prix du marché", "", "§eClic pour voir"), "page:VENDRE");
