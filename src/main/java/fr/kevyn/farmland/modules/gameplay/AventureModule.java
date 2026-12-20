@@ -5,6 +5,7 @@ import fr.kevyn.farmland.directives.gameplay.aventure.Aventure;
 import fr.kevyn.farmland.directives.gameplay.aventure.AventureAdminCommand;
 import fr.kevyn.farmland.directives.gameplay.aventure.AventureCommand;
 import fr.kevyn.farmland.directives.gameplay.aventure.AventureListener;
+import fr.kevyn.farmland.directives.gameplay.aventure.cadeau.PageCadeau;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Carnet;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.PageCarnet;
 import fr.kevyn.farmland.directives.gameplay.aventure.commandes.PageCommandes;
@@ -44,10 +45,15 @@ public final class AventureModule {
             evenements.registerEvents(new Compagnons(), plugin);
         }
         if (Aventure.active("commandes")) Aventure.ajouterPage(new PageCommandes());
+        if (Aventure.active("cadeau")) {
+            PageCadeau cadeau = new PageCadeau();
+            Aventure.ajouterPage(cadeau);
+            evenements.registerEvents(cadeau, plugin);
+        }
         if (Aventure.active("heure-doree")) HeureDoree.activer();
 
         plugin.getCommand("aventure").setExecutor(new AventureCommand(null));
-        for (String page : new String[] {"carnet", "compagnon", "commandes"}) {
+        for (String page : new String[] {"carnet", "compagnon", "commandes", "cadeau"}) {
             plugin.getCommand(page).setExecutor(new AventureCommand(page));
         }
         plugin.getCommand("heuredoree").setExecutor(new HeureDoreeCommand());

@@ -37,6 +37,7 @@ public final class Glyphes {
     public static final String FOND_CARNET = ""; // 6 lignes, /carnet
     public static final String FOND_COMPAGNONS = ""; // 4 lignes, /compagnon
     public static final String FOND_COMMANDES = ""; // 4 lignes, /commandes
+    public static final String FOND_CADEAU = ""; // 4 lignes, /cadeau
     /** Reculs du texte : -8 px avant l'image, -169 px après pour replacer le titre. */
     public static final String RECUL_8 = "";
     public static final String RECUL_169 = "";

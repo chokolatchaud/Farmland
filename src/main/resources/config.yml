@@ -86,6 +86,7 @@ aventure:
   carnet: true
   compagnons: true
   commandes: true
+  cadeau: true
   # un metier au hasard rapporte deux fois plus de jetons (attend qu'un joueur soit connecte)
   heure-doree: true
   heure-doree-intervalle-minutes: 45
