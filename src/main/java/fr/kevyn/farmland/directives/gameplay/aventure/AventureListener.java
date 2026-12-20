@@ -1,5 +1,7 @@
 package fr.kevyn.farmland.directives.gameplay.aventure;
 
+import fr.kevyn.farmland.directives.gameplay.guide.GuideMenu;
+import fr.kevyn.farmland.directives.gameplay.guide.GuideMenuListener;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -8,7 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 
-/** Clics dans le menu Aventure : rien ne peut y être pris ni posé. */
+/** Clics dans les pages de l'Aventure : rien ne peut y être pris ni posé. */
 public final class AventureListener implements Listener {
 
     @EventHandler
@@ -31,12 +33,9 @@ public final class AventureListener implements Listener {
         // On n'ouvre pas un menu pendant le clic dans un autre : tick suivant.
         Bukkit.getScheduler().runTask(Aventure.getPlugin(), () -> {
             if (!joueur.isOnline()) return;
-            if (action.startsWith("page:")) {
-                MenuAventure.ouvrir(joueur, Aventure.page(action.substring(5)));
-            } else if (action.startsWith("cmd:")) {
-                joueur.closeInventory();
-                joueur.performCommand(action.substring(4));
-            } else if (menu.getPage() != null && menu.getPage().clic(joueur, action)) {
+            if (action.equals(MenuAventure.RETOUR_GUIDE)) {
+                GuideMenuListener.ouvrir(Aventure.getPlugin(), joueur, GuideMenu.Page.ACCUEIL, false);
+            } else if (menu.getPage().clic(joueur, action)) {
                 MenuAventure.ouvrir(joueur, menu.getPage());
             }
         });
