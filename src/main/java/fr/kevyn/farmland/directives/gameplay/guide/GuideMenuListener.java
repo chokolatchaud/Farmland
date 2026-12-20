@@ -1,5 +1,8 @@
 package fr.kevyn.farmland.directives.gameplay.guide;
 
+import fr.kevyn.farmland.directives.gameplay.aventure.Aventure;
+import fr.kevyn.farmland.directives.gameplay.aventure.MenuAventure;
+import fr.kevyn.farmland.directives.gameplay.aventure.PageAventure;
 import fr.kevyn.farmland.directives.gameplay.menus.MenuVenteJetons;
 import fr.kevyn.farmland.doonees.joueurs.PlayerServer;
 import fr.kevyn.farmland.doonees.joueurs.PlayerserverHashMap;
@@ -68,6 +71,11 @@ public final class GuideMenuListener implements Listener {
             Bukkit.getScheduler().runTask(plugin, () -> joueur.closeInventory());
         } else if (action.startsWith("page:")) {
             ouvrir(plugin, joueur, GuideMenu.Page.valueOf(action.substring(5)), true);
+        } else if (action.startsWith("aventure:")) {
+            PageAventure page = Aventure.page(action.substring(9));
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (joueur.isOnline() && page != null) MenuAventure.ouvrir(joueur, page);
+            });
         } else if (action.startsWith("cmd:")) {
             String commande = action.substring(4);
             Bukkit.getScheduler().runTask(plugin, () -> {
