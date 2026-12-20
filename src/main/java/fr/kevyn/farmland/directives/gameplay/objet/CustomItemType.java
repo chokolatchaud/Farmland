@@ -38,6 +38,9 @@ public enum CustomItemType {
     BOUTIQUE_CHAPEAU("custom:boutique_chapeau", "Chapeaux", Material.LEATHER_HELMET),
     BOUTIQUE_TITRE("custom:boutique_titre", "Titres", Material.NAME_TAG),
     BOUTIQUE_UNE("custom:boutique_une", "Plot à la une", Material.NETHER_STAR),
+    // Aventure (/aventure) : icônes du resource pack, textures_2d/aventure*.png
+    AVENTURE("custom:aventure", "Aventure", Material.COMPASS),
+    AVENTURE_CARNET("custom:aventure_carnet", "Carnet de trouvailles", Material.BOOK),
     GUIDE_PLOT("custom:guide_plot", "Ton plot", Material.GRASS_BLOCK),
     GUIDE_METIERS("custom:guide_metiers", "Les métiers", Material.IRON_PICKAXE),
     GUIDE_VENDRE("custom:guide_vendre", "Vendre", Material.GOLD_NUGGET),

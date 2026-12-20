@@ -34,6 +34,7 @@ public final class Glyphes {
     public static final String FOND_BOUTIQUE = "";    // 4 lignes, /shop
     public static final String FOND_TITRES = "";      // 6 lignes, /shop > Titres
     public static final String FOND_UNE = "";         // 4 lignes, /shop > Plot à la une
+    public static final String FOND_CARNET = ""; // 6 lignes, /carnet
     /** Reculs du texte : -8 px avant l'image, -169 px après pour replacer le titre. */
     public static final String RECUL_8 = "";
     public static final String RECUL_169 = "";

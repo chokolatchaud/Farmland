@@ -80,3 +80,7 @@ missions:
     moyen: 200
     difficile: 350
     bonus: 250
+
+# Aventure (/aventure) : false pour couper une activite
+aventure:
+  carnet: true

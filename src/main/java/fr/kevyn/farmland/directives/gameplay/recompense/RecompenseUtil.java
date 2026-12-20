@@ -1,6 +1,7 @@
 package fr.kevyn.farmland.directives.gameplay.recompense;
 
 import fr.kevyn.farmland.directives.gameplay.menus.Outils;
+import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Carnet;
 import fr.kevyn.farmland.directives.gameplay.missions.Missions;
 import fr.kevyn.farmland.directives.gameplay.missions.TypeMission;
 
@@ -72,6 +73,7 @@ public class RecompenseUtil {
         }
         afficherProgression(joueur, ps, JobType.MINEUR, xp, jetons);
         Missions.avancer(joueur, TypeMission.MINEUR, 1);
+        Carnet.action(joueur, JobType.MINEUR, 1);
     }
 
     public static void donnerRecompenseFarmeur(Player joueur, PlayerServer ps, int xp, int jetons) {
@@ -99,6 +101,7 @@ public class RecompenseUtil {
         }
         afficherProgression(joueur, ps, JobType.FARMEUR, xp, jetons);
         Missions.avancer(joueur, TypeMission.FARMEUR, Math.max(1, xp / 10)); // mode rapide : 10 XP par culture
+        Carnet.action(joueur, JobType.FARMEUR, Math.max(1, xp / 10));
     }
 
     public static void donnerRecompensePecheur(
@@ -131,6 +134,7 @@ public class RecompenseUtil {
         }
         afficherProgression(joueur, ps, JobType.PECHEUR, xp, jetons);
         Missions.avancer(joueur, TypeMission.PECHEUR, 1);
+        Carnet.action(joueur, JobType.PECHEUR, 1);
     }
 
     public static void donnerRecompenseAgriculteur(Player joueur, PlayerServer ps, int xp) {
@@ -159,6 +163,7 @@ public class RecompenseUtil {
         );
         afficherProgression(joueur, ps, JobType.AGRICULTEUR, xp, jeton);
         Missions.avancer(joueur, TypeMission.AGRICULTEUR, 1);
+        Carnet.action(joueur, JobType.AGRICULTEUR, 1);
     }
 
     public static void donnerRecompenseTueur(Player joueur, PlayerServer ps, int xp) {
@@ -187,6 +192,7 @@ public class RecompenseUtil {
         ps.addJetonTueur(jeton);
         afficherProgression(joueur, ps, JobType.TUEUR, xp, jeton);
         Missions.avancer(joueur, TypeMission.TUEUR, 1);
+        Carnet.action(joueur, JobType.TUEUR, 1);
     }
 
     /**
