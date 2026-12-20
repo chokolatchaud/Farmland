@@ -241,6 +241,14 @@ public final class Plotcommands implements CommandExecutor {
                 return true;
             }
 
+            // Point de spawn jamais réglé (nouveau joueur) : on cherche le sol, comme /plot visit
+            // (avant : chute de 60 blocs, mortelle en survie).
+            var plotData = playerServer.getPlotdata();
+            if (plotData.getLocationspawnX() == 0 && plotData.getLocationspawnY() == 0 && plotData.getLocationspawnZ() == 0) {
+                teleportSafe(plugin, player, playerServer, plotWorld);
+                return true;
+            }
+
             // Centre du bloc, comme /plot visit (avant : coin du bloc). La hauteur reste
             // celle du point de spawn choisi par le joueur (ex. dans une maison).
             Location location = new Location(plotWorld,
