@@ -75,7 +75,8 @@ public class EventMineSpawn implements Listener {
         }
         player.setCooldown(mainPrincipale.getType(), 40);
 		int niveauPioche = Math.max(1, ps.getCobblestonegeneratorlevel());
-		int jeton = MultiplicateurUtil.tirerMultiplicateur(niveauPioche);
+		int jeton = fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree.jetons(
+				fr.kevyn.farmland.directives.infrastructure.JobType.MINEUR, MultiplicateurUtil.tirerMultiplicateur(niveauPioche));
 		ps.addJetonMineur(jeton); // jetons du minerai (retirés par erreur de donnerRecompenseMineur le 27/09)
 		RecompenseUtil.donnerRecompenseMineur(player, ps, 10, jeton); // XP et jetons annoncés dans la barre d'action
 	}

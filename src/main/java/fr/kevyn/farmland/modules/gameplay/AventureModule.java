@@ -9,6 +9,8 @@ import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Carnet;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.PageCarnet;
 import fr.kevyn.farmland.directives.gameplay.aventure.compagnons.Compagnons;
 import fr.kevyn.farmland.directives.gameplay.aventure.compagnons.PageCompagnons;
+import fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree;
+import fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoreeCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 
@@ -40,11 +42,13 @@ public final class AventureModule {
             Aventure.ajouterPage(new PageCompagnons());
             evenements.registerEvents(new Compagnons(), plugin);
         }
+        if (Aventure.active("heure-doree")) HeureDoree.activer();
 
         plugin.getCommand("aventure").setExecutor(new AventureCommand(null));
         for (String page : new String[] {"carnet", "compagnon"}) {
             plugin.getCommand(page).setExecutor(new AventureCommand(page));
         }
+        plugin.getCommand("heuredoree").setExecutor(new HeureDoreeCommand());
         plugin.getCommand("aventureadmin").setExecutor(new AventureAdminCommand());
 
         Bukkit.getScheduler().runTaskTimer(plugin, Aventure::sauvegarderSiModifie, SAUVEGARDE_TICKS, SAUVEGARDE_TICKS);
@@ -53,6 +57,7 @@ public final class AventureModule {
 
     /** À l'arrêt du serveur (ne lève jamais d'erreur). */
     public static void arreter() {
+        HeureDoree.arreter();
         Compagnons.retirerTous();
         Aventure.sauvegarderMaintenant();
     }

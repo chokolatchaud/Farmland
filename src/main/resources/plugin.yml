@@ -239,6 +239,12 @@ commands:
     permission: farmland.gamecommands
     permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
 
+  heuredoree:
+    description: Voir l'heure dorée en cours ou la prochaine
+    usage: /heuredoree
+    permission: farmland.gamecommands
+    permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
+
   aventureadmin:
     description: Donner des trouvailles ou effacer les données Aventure d'un joueur
     usage: "/aventureadmin <trouvaille|reset> <joueur> [nom|metier|tout]"
