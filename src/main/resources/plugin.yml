@@ -245,6 +245,13 @@ commands:
     permission: farmland.gamecommands
     permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
 
+  cadeau:
+    description: Ton cadeau du jour
+    usage: /cadeau
+    aliases: [ daily ]
+    permission: farmland.gamecommands
+    permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
+
   heuredoree:
     description: Voir l'heure dorée en cours ou la prochaine
     usage: /heuredoree

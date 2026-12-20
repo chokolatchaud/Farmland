@@ -55,5 +55,6 @@ class GlyphesTest {
         assertEquals(0xE10C, Glyphes.FOND_CARNET.charAt(0));
         assertEquals(0xE10D, Glyphes.FOND_COMPAGNONS.charAt(0));
         assertEquals(0xE10E, Glyphes.FOND_COMMANDES.charAt(0));
+        assertEquals(0xE10F, Glyphes.FOND_CADEAU.charAt(0));
     }
 }
