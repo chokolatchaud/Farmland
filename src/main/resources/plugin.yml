@@ -239,6 +239,12 @@ commands:
     permission: farmland.gamecommands
     permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
 
+  commandes:
+    description: Les 3 commandes des villageois du jour
+    usage: /commandes
+    permission: farmland.gamecommands
+    permission-message: "Vous n'avez pas la permission d'utiliser cette commande."
+
   heuredoree:
     description: Voir l'heure dorée en cours ou la prochaine
     usage: /heuredoree
