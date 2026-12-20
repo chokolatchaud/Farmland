@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class MetiersMenuListener implements Listener {
@@ -50,6 +51,11 @@ public class MetiersMenuListener implements Listener {
         if (gameMenu.getTypemenu() == TypeMenu.METIERS_LEVELS) {
             handleLevelsClick(player, ps, event.getSlot(), event.getView().getTopInventory());
         }
+    }
+
+    @EventHandler
+    public void onInventoryClose(InventoryCloseEvent event) {
+        MetiersLevelsMenu.oublier(event.getInventory());
     }
 
     private GameMenu getGameMenu(InventoryClickEvent event) {
