@@ -63,6 +63,11 @@ public class MetiersLevelsMenu {
         return STATES.get(inventory);
     }
 
+    /** Menu fermé : on l'oublie, sinon il reste en mémoire jusqu'au redémarrage. */
+    static void oublier(Inventory inventory) {
+        STATES.remove(inventory);
+    }
+
     public static int getPreviousSlot() {
         return PREVIOUS_SLOT;
     }
