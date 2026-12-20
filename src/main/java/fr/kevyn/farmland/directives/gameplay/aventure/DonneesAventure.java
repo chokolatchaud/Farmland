@@ -28,6 +28,12 @@ public class DonneesAventure {
     public String dernierCadeau;
     public int serieCadeau;
 
+    // Début de partie guidé : null = pas concerné (joueur d'avant), 5 = fini
+    public Integer debutEtape;
+    public int debutJetons;
+    public boolean debutVendu;
+    public int debutAgrandissements; // agrandissements déjà achetés au départ
+
     /** Remet les listes manquantes d'un fichier ancien ou modifié à la main. */
     void reparer() {
         if (trouvailles == null) trouvailles = new TreeMap<>();

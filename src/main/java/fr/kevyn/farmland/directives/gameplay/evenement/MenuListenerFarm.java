@@ -107,6 +107,7 @@ public class MenuListenerFarm implements Listener {
 		}
 		player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.8f, 1.4f); // son de vente
 		fr.kevyn.farmland.directives.gameplay.missions.Missions.avancer(player, fr.kevyn.farmland.directives.gameplay.missions.TypeMission.MARCHE, quantite);
+		fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide.venteFaite(player);
 
 		// Reste du stock : on rouvre le menu à jour (nouveaux prix), sinon retour au sac.
 		int reste = stock - quantite;

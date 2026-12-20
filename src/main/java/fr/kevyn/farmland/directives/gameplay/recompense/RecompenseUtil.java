@@ -2,6 +2,7 @@ package fr.kevyn.farmland.directives.gameplay.recompense;
 
 import fr.kevyn.farmland.directives.gameplay.menus.Outils;
 import fr.kevyn.farmland.directives.gameplay.aventure.carnet.Carnet;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
 import fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree;
 import fr.kevyn.farmland.directives.gameplay.missions.Missions;
 import fr.kevyn.farmland.directives.gameplay.missions.TypeMission;
@@ -214,6 +215,7 @@ public class RecompenseUtil {
      * y compris lorsqu'un gain vient de faire monter le joueur de niveau.
      */
     private static void afficherProgression(Player joueur, PlayerServer ps, JobType metier, int xpGagne, int jetonsGagnes) {
+        DebutGuide.jetonsGagnes(joueur, jetonsGagnes);
         int niveau = getLevel(ps, metier);
         String cleXp = switch (metier) {
             case MINEUR -> "Mineur";

@@ -4,6 +4,7 @@ import fr.kevyn.farmland.directives.administration.messagediscord;
 import fr.kevyn.farmland.directives.infrastructure.journal.JournalEvenements;
 import fr.kevyn.farmland.FarmlandMain;
 import fr.kevyn.farmland.directives.infrastructure.MessageColor;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
 import fr.kevyn.farmland.directives.gameplay.chat.ChatListener;
 import fr.kevyn.farmland.directives.marché.commands.BuyCommands;
 import fr.kevyn.farmland.directives.plot.gestion.Meteo;
@@ -99,6 +100,7 @@ public final class JoinAndleaveEvent implements Listener {
             messagediscord.sendmessage("Nouveau joueur " + newPlayerServer.getName() + " a rejoint", "statut");
 
             ChatListener.updateTab(event.getPlayer());
+            DebutGuide.nouveauJoueur(event.getPlayer());
 
             // ✅ Création du plot uniquement
             Bukkit.getScheduler().runTaskLater(plugin, () -> {

@@ -2,6 +2,8 @@ package fr.kevyn.farmland.directives.gameplay.guide;
 
 import fr.kevyn.farmland.directives.gameplay.aventure.Aventure;
 import fr.kevyn.farmland.directives.gameplay.aventure.PageAventure;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.EtapeDebut;
 import fr.kevyn.farmland.directives.gameplay.menus.Outils;
 import fr.kevyn.farmland.directives.gameplay.missions.Missions;
 import fr.kevyn.farmland.directives.gameplay.missions.MissionsCalc;
@@ -138,6 +140,9 @@ public final class GuideMenu extends GameMenu {
                 || Outils.possedeOutil(joueur, Material.FISHING_ROD) || Outils.possedeOutil(joueur, Material.NETHERITE_AXE)
                 || Outils.possedeOutil(joueur, Material.NETHERITE_SWORD);
 
+        EtapeDebut etape = DebutGuide.etape(joueur);
+        String objectif = etape != null ? etape.getTitre() : GuideTextes.prochainObjectif(aUnOutil, jetons, ps.getMoney(), cout);
+
         ItemStack tete = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta skull = (SkullMeta) tete.getItemMeta();
         skull.setOwningPlayer(joueur);
@@ -149,7 +154,7 @@ public final class GuideMenu extends GameMenu {
                 "§7Jetons à vendre : §b" + jetons + (jetons > 0 ? " §7(≈ §6" + Math.round(valeur) + " $FB§7)" : ""),
                 "",
                 "§a➜ Prochain objectif :",
-                "§f" + GuideTextes.prochainObjectif(aUnOutil, jetons, ps.getMoney(), cout)
+                "§f" + objectif
         ), null);
 
         int i = 0;

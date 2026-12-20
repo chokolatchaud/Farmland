@@ -11,6 +11,7 @@ import fr.kevyn.farmland.directives.gameplay.aventure.carnet.PageCarnet;
 import fr.kevyn.farmland.directives.gameplay.aventure.commandes.PageCommandes;
 import fr.kevyn.farmland.directives.gameplay.aventure.compagnons.Compagnons;
 import fr.kevyn.farmland.directives.gameplay.aventure.compagnons.PageCompagnons;
+import fr.kevyn.farmland.directives.gameplay.aventure.debut.DebutGuide;
 import fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoree;
 import fr.kevyn.farmland.directives.gameplay.aventure.heuredoree.HeureDoreeCommand;
 import org.bukkit.Bukkit;
@@ -18,7 +19,7 @@ import org.bukkit.plugin.PluginManager;
 
 /**
  * Aventure (/aventure) : carnet de trouvailles, compagnons, commandes des villageois,
- * cadeau du jour et heure dorée. Chaque activité se coupe dans config.yml (section aventure).
+ * cadeau du jour, heure dorée et début de partie guidé. Chaque activité se coupe dans config.yml (section aventure).
  */
 public final class AventureModule {
 
@@ -51,6 +52,10 @@ public final class AventureModule {
             evenements.registerEvents(cadeau, plugin);
         }
         if (Aventure.active("heure-doree")) HeureDoree.activer();
+        if (Aventure.active("debut-guide")) {
+            DebutGuide.activer();
+            evenements.registerEvents(new DebutGuide(), plugin);
+        }
 
         plugin.getCommand("aventure").setExecutor(new AventureCommand(null));
         for (String page : new String[] {"carnet", "compagnon", "commandes", "cadeau"}) {
@@ -66,6 +71,7 @@ public final class AventureModule {
     /** À l'arrêt du serveur (ne lève jamais d'erreur). */
     public static void arreter() {
         HeureDoree.arreter();
+        DebutGuide.arreter();
         Compagnons.retirerTous();
         Aventure.sauvegarderMaintenant();
     }
