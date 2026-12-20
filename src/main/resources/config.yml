@@ -84,3 +84,4 @@ missions:
 # Aventure (/aventure) : false pour couper une activite
 aventure:
   carnet: true
+  compagnons: true
